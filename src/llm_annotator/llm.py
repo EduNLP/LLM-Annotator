@@ -157,8 +157,11 @@ def batch_openai_annotate(requests: List[Dict]):
             input_content = body.get("input", "")
             print(f"[DEBUG] Input Content Length: {len(input_content)}")
             # Print the start and end of the prompt to catch early/late errors
-            print(f"[DEBUG] Input Content Start: {input_content[:150].replace('\n', ' ')}...")
-            print(f"[DEBUG] Input Content End: ...{input_content[-150:].replace('\n', ' ')}")
+            # (no backslash inside the f-string braces: Python < 3.12 rejects it)
+            content_start = input_content[:150].replace('\n', ' ')
+            content_end = input_content[-150:].replace('\n', ' ')
+            print(f"[DEBUG] Input Content Start: {content_start}...")
+            print(f"[DEBUG] Input Content End: ...{content_end}")
             
             # Print the entire JSON line, but ONLY the first 300 characters
             # The output of json.dumps(line) should be valid JSON.
